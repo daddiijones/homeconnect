@@ -1,0 +1,646 @@
+      
+      {% extends 'base.html' %} {% load static %} {% load humanize %} {% load
+        mathfilters %}
+        {% load watermark %}
+        {% block content %}
+      <!-- Property Single Slider header -->
+      <section class="site-slider">
+        <div id="siteslider" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                {% for image in property_images %}
+                <li data-target="#siteslider" data-slide-to="{{ forloop.counter0 }}" {% if forloop.first %} class="active"{% endif %}></li>
+                {% endfor %}
+            </ol>
+            <div class="carousel-inner" role="listbox">
+                {% for image in property_images %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img class="d-block w-100" src="{{ image.image.url }}" alt="Image">
+                </div>
+                {% endfor %}
+            </div>
+            <a class="carousel-control-prev" href="#siteslider" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#siteslider" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+
+        
+        <div class="property-single-title property-single-title-gallery">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 col-md-8">
+                        <h1>{{ property_listing.title }}</h1>
+                        <h6><i class="mdi mdi-home-map-marker"></i> {{ property_listing.location_address }}, {{ property_listing.location_city }}, {{ property_listing.location_state }}, {{ property_listing.location_country }}</h6>
+                    </div>
+                    <div class="col-lg-4 col-md-4 text-right">
+                        <h6 class="mt-2">{{ property_listing.status }}</h6>
+                        <h2 class="text-success">₦{{ property_listing.price_per_month | intcomma }}{% if property_listing.status == 'For Rent' %}<small>/month</small>{% endif %}</h2>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-lg-8 col-md-8">
+                        <p class="mt-1 mb-0"><strong>Property ID</strong> : {{ property_listing.property_id }} &nbsp;&nbsp; 
+                            <a href="#" id="add-to-favorites-link">
+                                <i id="favorite-icon" class="mdi mdi-heart{% if property_in_favorites %} mdi-heart-filled text-danger{% else %} mdi-heart-outline text-muted{% endif %}"></i>
+                            </a>
+                        </p>
+                        
+                        
+                     </div>
+                    
+                        
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                                const addToFavoritesLink = document.getElementById('add-to-favorites-link');
+                                const favoriteIcon = document.getElementById('favorite-icon');
+                                const actionUrl = '{% url 'add_to_favorites' property_listing.id %}'; // Replace with actual URL
+                                const removeUrl = '{% url 'remove_from_favorites' property_listing.id %}'; // Replace with actual URL
+                            
+                                // Function to toggle heart icon and change color
+                                function toggleFavorite() {
+                                    if (favoriteIcon.classList.contains('mdi-heart-outline')) {
+                                        favoriteIcon.classList.remove('mdi-heart-outline', 'text-muted');
+                                        favoriteIcon.classList.add('mdi-heart-filled', 'text-danger');
+                                    } else {
+                                        favoriteIcon.classList.remove('mdi-heart-filled', 'text-danger');
+                                        favoriteIcon.classList.add('mdi-heart-outline', 'text-muted');
+                                    }
+                                }
+                            
+                                addToFavoritesLink.addEventListener('click', function(event) {
+                                    event.preventDefault(); // Prevent default anchor behavior
+                            
+                                    fetch(actionUrl, {
+                                        method: 'POST',
+                                        headers: {
+                                            'X-CSRFToken': '{{ csrf_token }}' // Replace with actual CSRF token value
+                                        }
+                                    })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            toggleFavorite();
+                                        }
+                                    })
+                                    .catch(error => console.error('Error:', error));
+                                });
+                            
+                                // Remove from favorites logic
+                                // This assumes that the remove_from_favorites view returns a JsonResponse with a success message
+                                favoriteIcon.addEventListener('click', function(event) {
+                                    event.preventDefault(); // Prevent default anchor behavior
+                            
+                                    fetch(removeUrl, {
+                                        method: 'POST',
+                                        headers: {
+                                            'X-CSRFToken': '{{ csrf_token }}' // Replace with actual CSRF token value
+                                        }
+                                    })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            toggleFavorite();
+                                        }
+                                    })
+                                    .catch(error => console.error('Error:', error));
+                                });
+                            });
+                            </script>
+                            
+
+                    <div class="col-lg-4 col-md-4 text-right">
+                        <div class="footer-social">
+                            <span>Share :</span> &nbsp;
+                            <a href="#"><i class="mdi mdi-facebook"></i></a>
+                            <a href="#"><i class="mdi mdi-twitter"></i></a>
+                            <a href="#"><i class="mdi mdi-instagram"></i></a>
+                            <a href="#"><i class="mdi mdi-google"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </section>
+     <!-- End Property Single Slider header -->
+
+     <!-- Property Single Slider -->
+     <section class="section-padding">
+        <div class="container">
+           <div class="row">
+              <div class="col-lg-8 col-md-8">
+                <div class="card">
+                    <div class="card-body site-slider pl-0 pr-0 pt-0 pb-0">
+                        <div id="sitesliderz" class="carousel slide" data-ride="carousel" data-interval="false">
+                            <ol class="carousel-indicators">
+                                {% for image in property_images %}
+                                <li data-target="#sitesliderz" data-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %}></li>
+                                {% endfor %}
+                            </ol>
+                            <div class="carousel-inner" role="listbox">
+                                {% for image in property_images %}
+                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                    <img class="d-block w-100" src="{{ image.image.url }}" alt="Image">
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <a class="carousel-control-prev" href="#sitesliderz" role="button" data-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="carousel-control-next" href="#sitesliderz" role="button" data-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Next</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <script>
+                    $(document).ready(function() {
+                        // Manually trigger slide on carousel control click
+                        $('.carousel-control-prev').click(function() {
+                            $('#sitesliderz').carousel('prev');
+                        });
+                
+                        $('.carousel-control-next').click(function() {
+                            $('#sitesliderz').carousel('next');
+                        });
+                    });
+                </script>
+                
+                
+                 <div class="row">
+                    <div class="col-lg-4 col-md-4">
+                        <div class="list-icon">
+                            <i class="mdi mdi-move-resize-variant"></i>
+                            <strong>Area:</strong>
+                            <p class="mb-0">{{ property_listing.area_sq_ft }} sq ft</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="list-icon">
+                            <i class="mdi mdi-sofa"></i>
+                            <strong>Beds:</strong>
+                            <p class="mb-0">{{ property_listing.num_bedrooms }} Bedrooms</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="list-icon">
+                            <i class="mdi mdi-hot-tub"></i>
+                            <strong>Baths:</strong>
+                            <p class="mb-0">{{ property_listing.num_bathrooms }} Bathrooms</p>
+                        </div>
+                    </div>
+                    
+                 </div>
+                 <div class="row">
+                    <div class="col-lg-4 col-md-4">
+                        <div class="list-icon">
+                            <i class="mdi mdi-garage"></i>
+                            <strong>Rooms:</strong>
+                            <p class="mb-0">{{ property_listing.num_bedrooms }} Bedrooms</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="list-icon">
+                            <i class="mdi mdi-floor-plan"></i>
+                            <strong>Floors:</strong>
+                            <p class="mb-0">{{ property_listing.num_floors }} Floors</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="list-icon">
+                            <i class="mdi mdi-car-convertible"></i>
+                            <strong>Garage:</strong>
+                            <p class="mb-0">{{ property_listing.num_garages }} Garages</p>
+                        </div>
+                    </div>
+                    
+                 </div>
+                 <div class="card padding-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Description</h5>
+                        <p>{{ property_listing.description }}</p>
+                    </div>
+                </div>
+                
+                 <div class="card padding-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Features</h5>
+                        <div class="row">
+                            <div class="col-lg-4 col-md-4">
+                                <ul class="sidebar-card-list">
+                                    <li>
+                                        {% if property_listing.in_room_tea_coffee %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        In-room tea and coffee
+                                    </li>
+                                    <li>
+                                        {% if property_listing.writing_desk %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Writing desk
+                                    </li>
+                                    <li>
+                                        {% if property_listing.personal_safe %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Personal safe
+                                    </li>
+                                    <li>
+                                        {% if property_listing.minibar %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Minibar
+                                    </li>
+                                    <li>
+                                        {% if property_listing.refrigerator %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Refrigerator
+                                    </li>
+                                    <li>
+                                        {% if property_listing.electronic_key_card_access %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Electronic key card access
+                                    </li>
+
+                                    <!-- Back yard -->
+                                    <li>
+                                        {% if property_listing.back_yard %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Back Yard
+                                    </li>
+
+
+
+
+                                </ul>
+                            </div>
+                            <div class="col-lg-4 col-md-4">
+                                <ul class="sidebar-card-list">
+                                    <li>
+                                        {% if property_listing.electricity %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Electricity
+                                    </li>
+                                    <li>
+                                        {% if property_listing.water %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Water
+                                    </li>
+                                    <li>
+                                        {% if property_listing.center_cooling %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Center cooling
+                                    </li>
+                                    <li>
+                                        {% if property_listing.fire_alarm %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Fire alarm
+                                    </li>
+                                    <li>
+                                        {% if property_listing.heating %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Heating
+                                    </li>
+                                    <li>
+                                        {% if property_listing.gym %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Gym
+                                    </li>
+                                    
+                                    <!-- Media room -->
+                                    <li>
+                                        {% if property_listing.media_room %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Media Room
+                                    </li>
+
+
+                                </ul>
+                            </div>
+                            <div class="col-lg-4 col-md-4">
+                                <ul class="sidebar-card-list">
+                                    <li>
+                                        {% if property_listing.balcony %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Balcony
+                                    </li>
+                                    <li>
+                                        {% if property_listing.modern_kitchen %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Modern kitchen
+                                    </li>
+                                    <li>
+                                        {% if property_listing.pool %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Pool
+                                    </li>
+                                    <li>
+                                        {% if property_listing.elevator %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Elevator
+                                    </li>
+                                    <li>
+                                        {% if property_listing.dryer %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Dryer
+                                    </li>
+                                    <li>
+                                        {% if property_listing.sauna %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Sauna
+                                    </li>
+
+                                    <!-- Car park -->
+                                    <li>
+                                        {% if property_listing.car_park %}
+                                        <i class="mdi mdi-checkbox-marked-outline text-success"></i>
+                                        {% else %}
+                                        <i class="mdi mdi-close-box-outline text-danger"></i>
+                                        {% endif %}
+                                        Car Park
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                 </div>
+                 <div class="card padding-card">
+                    <!-- <div class="card-body">
+                        <h5 class="card-title mb-3">Location</h5>
+                        <div class="row mb-3">
+                            <div class="col-lg-6 col-md-6">
+                                <p><strong class="text-dark">Address :</strong> {{ property_listing.location_address }}</p>
+                                <p><strong class="text-dark">State :</strong> {{ property_listing.location_state }}</p>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <p><strong class="text-dark">City :</strong> {{ property_listing.location_city }}</p>
+                                <p><strong class="text-dark">Zip/Postal Code :</strong> {{ property_listing.location_zip_code }}</p>
+                            </div>
+                        </div>
+                        <div class="map" id="wrapper-{{ property_listing.id }}">
+                            <div id="map-{{ property_listing.id }}"></div>
+                            <script>
+                                (function () {
+                                    var setting = {
+                                        "height": 540,
+                                        "width": 803,
+                                        "zoom": 15,
+                                        "queryString": "{{ property_listing.location_city }}, {{ property_listing.location_state }}, {{ property_listing.location_country }}",
+                                        "satellite": false,
+                                        "centerCoord": [{{ property_listing.latitude }}, {{ property_listing.longitude }}],
+                                        "cid": "0x3315127340d45067",
+                                        "lang": "en",
+                                        "cityUrl": "/{{ property_listing.location_country|lower }}/{{ property_listing.location_city|slugify }}",
+                                        "cityAnchorText": "Map of {{ property_listing.location_city }}, {{ property_listing.location_state }}, {{ property_listing.location_country }}",
+                                        "id": "map-{{ property_listing.id }}",
+                                        "embed_id": "{{ property_listing.id }}"
+                                    };
+                                    var d = document;
+                                    var s = d.createElement('script');
+                                    s.src = 'https://1map.com/js/script-for-user.js?embed_id={{ property_listing.id }}';
+                                    s.async = true;
+                                    s.onload = function (e) {
+                                        window.OneMap.initMap(setting);
+                                    };
+                                    var to = d.getElementsByTagName('script')[0];
+                                    to.parentNode.insertBefore(s, to);
+                                })();
+                            </script>
+                            <a href="https://1map.com/map-embed">1 Map</a>
+                        </div>
+                    </div> -->
+
+
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Location</h5>
+                        <div class="row mb-3">
+                            <div class="col-lg-6 col-md-6">
+                                <p><strong class="text-dark">Address :</strong> {{ property_listing.location_address }}</p>
+                                <p><strong class="text-dark">State :</strong> {{ property_listing.location_state }}</p>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <p><strong class="text-dark">City :</strong> {{ property_listing.location_city }}</p>
+                                <p><strong class="text-dark">Zip/Postal Code :</strong> {{ property_listing.location_zip_code }}</p>
+                            </div>
+                        </div>
+                        <div class="map" id="wrapper-{{ property_listing.id }}">
+                            <div id="map-{{ property_listing.id }}"></div>
+                            <script>
+                                (function () {
+                                    var setting = {
+                                        "height": 540,
+                                        "width": 803,
+                                        "zoom": 15,
+                                        "queryString": "{{ property_listing.location_address }}",
+                                        "satellite": false,
+                                        "centerCoord": [{{ property_listing.latitude }}, {{ property_listing.longitude }}],
+                                        "cid": "0x3315127340d45067",
+                                        "lang": "en",
+                                        "cityUrl": "/{{ property_listing.location_country|lower }}/{{ property_listing.location_city|slugify }}",
+                                        "cityAnchorText": "Map of {{ property_listing.location_city }}, {{ property_listing.location_state }}, {{ property_listing.location_country }}",
+                                        "id": "map-{{ property_listing.id }}",
+                                        "embed_id": "{{ property_listing.id }}"
+                                    };
+                                    var d = document;
+                                    var s = d.createElement('script');
+                                    s.src = 'https://1map.com/js/script-for-user.js?embed_id={{ property_listing.id }}';
+                                    s.async = true;
+                                    s.onload = function (e) {
+                                        window.OneMap.initMap(setting);
+                                    };
+                                    var to = d.getElementsByTagName('script')[0];
+                                    to.parentNode.insertBefore(s, to);
+                                })();
+                            </script>
+                            <a href="https://1map.com/map-embed">1 Map</a>
+                        </div>
+                    </div>
+                    
+                    
+                 </div>
+                 <div class="card padding-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Video</h5>
+                        {% if property_listing.video_url %}
+                            <a href="{{ property_listing.video_url }}"><img class="rounded img-fluid" src="img/video.jpg" alt="Card image cap"></a>
+                        {% else %}
+                            <p>No video available</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+              </div>
+              <div class="col-lg-4 col-md-4">
+                 <div class="card sidebar-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">About Agent</h5>
+                        <div id="featured-properties">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <div class="card card-list">
+                                        <a href="#">
+                                            <!-- <img class="card-img-top" src="{{ property_listing.agent.profile_picture.url }}" alt="Agent Image"> -->
+                                            <div class="card-body pb-0">
+                                                <h5 class="card-title mb-4">{{ property_listing.user.first_name }} {{ property_listing.user.last_name }}</h5>
+                                                <h6 class="card-subtitle mb-3 text-muted"><i class="mdi mdi-phone"></i> {{ property_listing.user.phone }}</h6>
+                                                <h6 class="card-subtitle mb-3 text-muted"><i class="mdi mdi-email"></i> {{ property_listing.user.email }}</h6>
+                                                <!-- <h6 class="card-subtitle text-muted"><i class="mdi mdi-link"></i> {{ property_listing.user.website }}</h6> -->
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                 </div>
+                 <div class="card sidebar-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Request a Showing</h5>
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            {% include 'alert_message.html' %}
+                            <div class="control-group form-group">
+                                <div class="controls">
+                                    <label>Your Name <span class="text-danger">*</span></label>
+                                    <input type="text" name="name" placeholder="Enter Your Name" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="control-group form-group">
+                                <div class="controls">
+                                    <label>Your Email <span class="text-danger">*</span></label>
+                                    <input type="email" name="email" placeholder="Enter Your Email"  class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="control-group form-group">
+                                <div class="controls">
+                                    <label>Phone <span class="text-danger">*</span></label>
+                                    <input type="text" name="phone" placeholder="Enter Phone Number"  class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="control-group form-group">
+                                <div class="controls">
+                                    <label>Message <span class="text-danger">*</span></label>
+                                    <textarea name="message" rows="5" cols="50" class="form-control" required></textarea>
+                                </div>
+                            </div>
+                            <!-- Add hidden fields for property title and ID -->
+                            <input type="hidden" name="property_title" value="{{ property_listing.title }}">
+                            <input type="hidden" name="property_id" value="{{ property_listing.property_id }}">
+                            <button type="submit" class="btn btn-success btn-block">SEND REQUEST</button>
+                        </form>
+                    </div>
+                    
+                 </div>
+
+              </div>
+           </div>
+        </div>
+     </section>
+     <!-- End Property Single Slider -->  
+     <!-- Similar Properties -->
+     <section class="section-padding  border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 section-title text-left mb-4">
+                    <h2>Similar Properties</h2>
+                </div>
+                {% for similar_property in similar_properties %}
+                <div class="col-lg-4 col-md-4">
+                    <div class="card card-list">
+                        <a href="#">
+                            <span class="badge badge-success">{{ similar_property.status }}</span>
+                            {% if similar_property.property_images.first %}
+                            <img class="card-img-top" src="{{ similar_property.property_images.first.image.url }}" alt="Property Image">
+                            {% else %}
+                            <img class="card-img-top" src="{% static 'path_to_default_image.jpg' %}" alt="Default Image">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ similar_property.title }}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted"><i class="mdi mdi-home-map-marker"></i> {{ similar_property.location_address }}</h6>
+                                <h2 class="text-success mb-0 mt-3">
+                                    ₦{{ similar_property.price_per_month | intcomma }} <small>/month</small>
+                                </h2>
+                            </div>
+                            <div class="card-footer">
+                                <span><i class="mdi mdi-sofa"></i> Beds : <strong>{{ similar_property.num_bedrooms }}</strong></span>
+                                <span><i class="mdi mdi-scale-bathroom"></i> Baths : <strong>{{ similar_property.num_bathrooms }}</strong></span>
+                                <span><i class="mdi mdi-move-resize-variant"></i> Area : <strong>{{ similar_property.area_sq_ft }} sq ft</strong></span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+        </div>
+        
+     </section>
+     <!-- End Similar Properties -->
+     {% endblock content %}

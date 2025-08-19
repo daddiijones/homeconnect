@@ -1,0 +1,142 @@
+{% extends 'base.html' %} {% load static %} {% load humanize %} {% load
+   mathfilters %}
+   {% load watermark %}
+   {% block content %}
+{% include 'top_sidebar.html' %}
+     <!-- My Properties -->
+     <section class="section-padding pt-0 user-pages-main">
+        <div class="container">
+           <div class="row">
+              <div class="col-lg-3 col-md-3">
+                 <!-- Collapse -->
+                 <div class="card padding-card tab-view user-pages-sidebar">
+                    <div class="card-body">
+                       <!-- Heading -->
+                       <h6 class="text-uppercase mt-0 mb-3">
+                          Account
+                       </h6>
+                       <ul class="nav">
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'user_profile' %}">User Profile</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'property_images' %}">Property Gallery</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link active text-success" href="{% url 'merchant_properties' %}">My Properties</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'favorite_properties' %}">Favorite Properties</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'add_property_listing' %}">Add Property</a>
+                          </li>
+                       </ul>
+                    </div>
+                 </div>
+              </div>
+              <div class="col-lg-9 col-md-9">
+                 <div class="row">
+                  {% for item in property_listings_with_images %}
+                  <div class="col-lg-12 col-md-12">
+                     {% include 'alert_message.html' %}
+                      <div class="card card-list card-list-view">
+                              <div class="row no-gutters">
+                                  <div class="col-lg-5 col-md-5">           
+                                    {% if item.property_listing.status == 'For Rent' %}
+                                    <span class="badge badge-secondary">{{ item.property_listing.status }}</span>
+                                    {% elif item.property_listing.status == 'For Sale' %}
+                                          <span class="badge badge-success">{{ item.property_listing.status }}</span>
+                                    {% else %}
+                                          <span class="badge badge-primary">{{ item.property_listing.status }}</span>
+                                    {% endif %}                                     
+                                 <img class="card-img-top" src="{{ item.first_image_url | watermark:'HCNG_IMAGE_COPYRIGHT,position=c,opacity=35'  }}" alt="Property Image" style="height: 250px;">
+                                  </div>
+                                  <div class="col-lg-7 col-md-7">
+                                      <div class="card-body">
+                                       {% if request.user.is_authenticated and item.property_listing.user == request.user %}
+                                          <span class="float-right text-success"><i class="mdi mdi-table-edit"></i> <a href="{% url 'update_property_listing' item.property_listing.id %}">Edit</a>
+                                             <a href="{% url 'confirm_delete_property' item.property_listing.id %}" class="text-danger ml-2"><i class="fas fa-trash-alt"></i> Delete</a>
+                                          </span>
+                                          {% endif %}
+
+                                          <a href="{% url 'property_listing_detail' item.property_listing.slug %}">
+                                          <h5 class="card-title">{{ item.property_listing.title }}</h5>
+                                           </a>
+                                          <h6 class="card-subtitle mb-2 text-muted"><i class="mdi mdi-home-map-marker"></i> {{ item.property_listing.location_address }}</h6>
+                                          <h2 class="text-success mb-0 mt-3">
+                                             {% if item.property_listing.status == 'For Sale' %}
+                                             ₦{{ item.property_listing.price_per_month | intcomma }}
+                                             {% else %}
+                                                   ₦{{ item.property_listing.price_per_month | intcomma }} <small>/month</small>
+                                             {% endif %}
+                                        </h2>
+                                      </div>
+                                      <div class="card-footer">
+                                          <span><i class="mdi mdi-sofa"></i> Beds : <strong>{{ item.property_listing.num_bedrooms }}</strong></span>
+                                          <span><i class="mdi mdi-scale-bathroom"></i> Baths : <strong>{{ item.property_listing.num_bathrooms }}</strong></span>
+                                          <span><i class="mdi mdi-move-resize-variant"></i> Area : <strong>{{ item.property_listing.area_sq_ft }} sq ft</strong></span>
+                                      </div>
+                                  </div>
+                              </div>
+                      </div>
+                  </div>
+                  {% endfor %}
+                  
+                    
+  
+                 </div>
+                 <nav class="mt-5">
+                  <ul class="pagination justify-content-center">
+                      {% if paginator.num_pages > 1 %}
+                          {% if page_number %}
+                              <li class="page-item {% if page_number == '1' %}disabled{% endif %}">
+                                  <a class="page-link" href="?page=1"><i class="mdi mdi-chevron-left"></i></a>
+                              </li>
+                              <li class="page-item {% if page_number == '1' %}active{% endif %}">
+                                  <a class="page-link" href="?page=1">1</a>
+                              </li>
+                              {% if page_number|add:'-2' > 2 %}
+                                  <li class="page-item disabled"><span class="page-link">...</span></li>
+                              {% endif %}
+                              {% for num in page_range %}
+                                  <li class="page-item {% if page_number == num %}active{% endif %}">
+                                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                  </li>
+                              {% endfor %}
+                              {% if page_number|add:'2' < paginator.num_pages %}
+                                  <li class="page-item disabled"><span class="page-link">...</span></li>
+                              {% endif %}
+                              <li class="page-item {% if page_number == paginator.num_pages %}active{% endif %}">
+                                  <a class="page-link" href="?page={{ paginator.num_pages }}">{{ paginator.num_pages }}</a>
+                              </li>
+                              <li class="page-item {% if page_number == paginator.num_pages %}disabled{% endif %}">
+                                  <a class="page-link" href="?page={{ paginator.num_pages }}"><i class="mdi mdi-chevron-right"></i></a>
+                              </li>
+                          {% else %}
+                              <li class="page-item disabled">
+                                  <span class="page-link"><i class="mdi mdi-chevron-left"></i></span>
+                              </li>
+                              <li class="page-item active">
+                                  <span class="page-link">1</span>
+                              </li>
+                              {% if paginator.num_pages > 1 %}
+                                  <li class="page-item"><a class="page-link" href="?page=2">2</a></li>
+                              {% endif %}
+                              {% if paginator.num_pages > 2 %}
+                                  <li class="page-item disabled"><span class="page-link">...</span></li>
+                                  <li class="page-item"><a class="page-link" href="?page={{ paginator.num_pages }}">{{ paginator.num_pages }}</a></li>
+                              {% endif %}
+                              <li class="page-item">
+                                  <a class="page-link" href="?page=2"><i class="mdi mdi-chevron-right"></i></a>
+                              </li>
+                          {% endif %}
+                      {% endif %}
+                  </ul>
+              </nav>
+              </div>
+           </div>
+        </div>
+     </section>
+     <!-- End My Properties -->
+     {% endblock content %}

@@ -1,0 +1,360 @@
+<style>
+  #cart-preloader {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background-color: rgba(255, 255, 255, 0.2);
+ }
+</style>
+
+ 
+ <!--**********************************
+         Content body start
+     ***********************************-->
+     <div class="content-body">
+   <div class="container-fluid">
+             <div class="page-titles bg-white rounded p-3">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="javascript:void(0)">Inventory</a></li>
+         <li class="breadcrumb-item active"><a href="javascript:void(0)">Laundry Product</a></li>
+       </ol>
+             </div>
+             
+             
+             
+             
+                <div class="col-12">
+                 <div class="input-group p-1 rounded" style="border: 1px solid #ced4da;">
+                     <input type="text" id="searchInput" class="form-control rounded" placeholder="Search items" style="background-color:#EEEEEE; border:none;" />
+                     <div class="input-group-prepend border-none">
+                         <span class="input-group-text rounded-left" style="background-color:#EEEEEE;">
+                             <svg
+                                 width="14"
+                                 height="14"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 xmlns="http://www.w3.org/2000/svg"
+                             >
+                                 <path
+                                     d="M23.7871 22.7761L17.9548 16.9437C19.5193 15.145 20.4665 12.7982 20.4665 10.2333C20.4665 4.58714 15.8741 0 10.2333 0C4.58714 0 0 4.59246 0 10.2333C0 15.8741 4.59246 20.4665 10.2333 20.4665C12.7982 20.4665 15.145 19.5193 16.9437 17.9548L22.7761 23.7871C22.9144 23.9255 23.1007 24 23.2816 24C23.4625 24 23.6488 23.9308 23.7871 23.7871C24.0639 23.5104 24.0639 23.0528 23.7871 22.7761ZM1.43149 10.2333C1.43149 5.38004 5.38004 1.43681 10.2279 1.43681C15.0812 1.43681 19.0244 5.38537 19.0244 10.2333C19.0244 15.0812 15.0812 19.035 10.2279 19.035C5.38004 19.035 1.43149 15.0865 1.43149 10.2333Z"
+                                     fill="#0C1B48"
+                                 />
+                             </svg>
+                         </span>
+                     </div>
+             
+                 </div>
+
+             </div>
+                 
+                 
+                 
+                 <div class="row  g-4 row-cols-xl-4 row-cols-lg-3 row-cols-2 row-cols-md-2 mt-2" id="productContainer" style="max-height: 600px; overflow-y: auto;">
+                     <!-- Product cards go here -->
+                 </div>
+                 
+                 
+                     <div id="loader" style="display: none; margin:auto;">
+                         
+                         <div id="cart-preloader">
+                           <div class="spinner-border text-primary" role="status">
+                             <span class="visually-hidden"></span>
+                           </div>
+                         </div>
+                         
+                     </div>
+               
+
+                 <script>
+                     document.addEventListener('DOMContentLoaded', function () {
+                         const searchInput = document.getElementById('searchInput');
+                         const container = document.getElementById('productContainer');
+                         const loader = document.getElementById('loader');
+                         let products = [];
+                     
+                         // Mock product data for demonstration
+                         products = [
+                             {% for item in laundryItemlist %}
+                             {
+                                 name: '{{ item.product_name}}',
+                                 rating: '{{ item.get_service_display }}',
+                                 dataid: '{{ item.id }}',
+                                 price: '₦{{ item.price }}',
+                                 image: '{{ item.product_img.url }}'
+                             },
+                             {% endfor %}
+                             // Add more products as needed
+                         ];
+                     
+                         renderProducts(products);
+                     
+                         searchInput.addEventListener('input', function () {
+                             const searchTerm = searchInput.value.toLowerCase();
+                             showLoader();
+                             setTimeout(() => {
+                                 const filteredProducts = products.filter(product => product.name.toLowerCase().includes(searchTerm));
+                                 hideLoader();
+                                 renderProducts(filteredProducts);
+                             }, 1000); // Simulating a delay for demo purposes
+                         });
+                     
+                         function showLoader() {
+                             loader.style.display = 'block';
+                         }
+                     
+                         function hideLoader() {
+                             loader.style.display = 'none';
+                         }
+                     
+                         function fetchCartItemCounts(productId) {
+                             fetch(`/get_cart_item_count/${productId}`, {
+                                 method: 'GET',
+                                 headers: {
+                                     'Content-Type': 'application/json',
+                                     // Include any additional headers if needed
+                                 },
+                             })
+                             .then(response => {
+                                 if (!response.ok) {
+                                     throw new Error(`HTTP error! Status: ${response.status}`);
+                                 }
+                                 return response.json();
+                             })
+                             .then(data => {
+                                 // Update the UI to display the cart item count
+                                 const cartCountSpan = container.querySelector(`[data-productid="${productId}"] .cart-item-count`);
+                                 if (cartCountSpan) {
+                                     if (data.count !== undefined) {
+                                         cartCountSpan.innerText = `Cart: ${data.count}`;
+                                     } else {
+                                         console.error('Cart count is undefined in the server response.');
+                                     }
+                                 }
+                             })
+                             .catch(error => {
+                                 console.error('Error fetching cart item count:', error);
+                             });
+                         }
+                     
+                         function renderProducts(products) {
+                             container.innerHTML = '';
+                     
+                             products.forEach(product => {
+                                 const productCard = document.createElement('div');
+                                 productCard.classList.add('col', 'mb-2');
+                                 productCard.innerHTML = `
+                                     <div class=" card-product" data-productid="${product.dataid}">
+                                         <div class="card-body">
+                                             <!-- Product details go here -->
+                                             <div class="text-center position-relative">
+                                     <div class="position-absolute top-0 left-6 start-0">
+                                     <span class="badge bg-theme-dark text-light cart-item-count rounded-left">Cart: 0</span>
+                                     <a href="#">
+                                     <span class="badge bg-danger subtractFromCartButton text-light  rounded-right"  data-productid="${product.dataid}" style="margin-left:-6px;">
+                                                         <?xml version="1.0" encoding="utf-8"?>
+                                                         <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                                                         <svg fill="#FFF" width="25px" height="18px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                                                             <title>minus-round</title>
+                                                             <path d="M0 16q0 3.264 1.28 6.208t3.392 5.12 5.12 3.424 6.208 1.248 6.208-1.248 5.12-3.424 3.392-5.12 1.28-6.208-1.28-6.208-3.392-5.12-5.088-3.392-6.24-1.28q-3.264 0-6.208 1.28t-5.12 3.392-3.392 5.12-1.28 6.208zM4 16q0-3.264 1.6-6.016t4.384-4.352 6.016-1.632 6.016 1.632 4.384 4.352 1.6 6.016-1.6 6.048-4.384 4.352-6.016 1.6-6.016-1.6-4.384-4.352-1.6-6.048zM8 16q0 0.832 0.576 1.44t1.44 0.576h12q0.8 0 1.408-0.576t0.576-1.44-0.576-1.408-1.408-0.576h-12q-0.832 0-1.44 0.576t-0.576 1.408z"></path>
+                                                         </svg>
+                                                     </span>
+                                                     </a>
+                                                 </div>
+                                                 <!-- Image -->
+                                                 <img src="${product.image}" alt="Product Image" class="mb-3 img-fluid rounded" style="object-fit: cover; width: 100%; height: 120px;">
+                     
+                                                 <!-- Action buttons -->
+                                                 <div class="card-product-action">
+                                                     <a href="#!" class="btn-action" data-bs-toggle="modal" data-bs-target="#quickViewModal">
+                                                         <i class="bi bi-eye" data-bs-toggle="tooltip" data-bs-html="true" title="Quick View"></i>
+                                                     </a>
+                                                     <a href="shop-wishlist.html" class="btn-action" data-bs-toggle="tooltip" data-bs-html="true" title="Wishlist">
+                                                         <i class="bi bi-heart"></i>
+                                                     </a>
+                                                     <a href="#!" class="btn-action" data-bs-toggle="tooltip" data-bs-html="true" title="Compare">
+                                                         <i class="bi bi-arrow-left-right"></i>
+                                                     </a>
+                                                 </div>
+                                             </div>
+                                             <!-- Product heading -->
+                                             <div class="text-center">
+                                                 <div class="text-small mb-1" id="productname">
+                                                     <h3 class="fs-20 text-black ">${product.name}</h3>
+                                                 </div>
+                                             </div>
+                                             <!-- Product rating -->
+                                             <div class="text-center">
+                                                 <small class="text-danger text-uppercase small"><b>${product.rating}</b></small>
+                                             </div>
+                                             <!-- Product price and count -->
+                                             <div class="d-flex justify-content-between align-items-center mt-3">
+                                                 <span class="price">${product.price}</span>
+                                                 <div class="d-flex align-items-center">
+                     
+                                                     <!-- Add to cart button -->
+                                                     <a href="#" class="btn btn-theme-dark rounded btn-sm ml-2 addToCartButton" data-productid="${product.dataid}">
+                                                        ADD TO BAG 
+                                                     </a>
+                                                 </div>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 `;
+                                 container.appendChild(productCard);
+                     
+                                 // Attach event listener to the "Add to Cart" button
+                                 const addToCartButton = productCard.querySelector('.addToCartButton');
+                                 addToCartButton.addEventListener('click', function (event) {
+                                     event.preventDefault();
+                                     const productId = this.getAttribute('data-productid');
+                                     addToCart(productId);
+                                 });
+                     
+                                 // Attach event listener to the "Subtract from Cart" button
+                                 const subtractFromCartButton = productCard.querySelector('.subtractFromCartButton');
+                                 subtractFromCartButton.addEventListener('click', function (event) {
+                                     event.preventDefault();
+                                     const productId = this.getAttribute('data-productid');
+                                     subtractFromCart(productId);
+                                 });
+                     
+                                 // Fetch and update the cart item count for each product on page load
+                                 fetchCartItemCounts(product.dataid);
+                             });
+                     
+                             hideLoader();
+                         }
+                     
+                         function addToCart(productId) {
+                             // Show loader while the request is being made
+                             showLoader();
+                     
+                             // Get the CSRF token from the cookie
+                             const csrftoken = getCookie('csrftoken');
+                     
+                             // Make an AJAX request to add the product to the cart with CSRF token
+                             fetch(`/addtocart/${productId}`, {
+                                 method: 'GET',
+                                 headers: {
+                                     'Content-Type': 'application/json',
+                                     'X-CSRFToken': csrftoken,
+                                     // Include any additional headers if needed
+                                 },
+                             })
+                             .then(response => {
+                                 if (!response.ok) {
+                                     throw new Error(`HTTP error! Status: ${response.status}`);
+                                 }
+                                 return response.json();
+                             })
+                             .then(data => {
+                                 // Handle the response data as needed (e.g., update UI, show messages)
+                                 console.log(data);
+                                 hideLoader();
+                     
+                                 // Display SweetAlert notification on success
+                                 if (data.message) {
+                                     showSweetAlert('success', data.message);
+                     
+                                     // Update the cart item count in the UI based on server response
+                                     fetchCartItemCounts(productId);
+                                 }
+                             })
+                             .catch(error => {
+                                 // Handle errors if any
+                                 console.error('Error:', error);
+                                 hideLoader();
+                     
+                                 // Display SweetAlert notification on error
+                                 showSweetAlert('error', 'An error occurred. Please try again.');
+                             });
+                         }
+                     
+                         function subtractFromCart(productId) {
+                             // Show loader while the request is being made
+                             showLoader();
+                     
+                             // Get the CSRF token from the cookie
+                             const csrftoken = getCookie('csrftoken');
+                     
+                             // Make an AJAX request to subtract the product from the cart with CSRF token
+                             fetch(`/subtractfromcart/${productId}`, {
+                                 method: 'GET',
+                                 headers: {
+                                     'Content-Type': 'application/json',
+                                     'X-CSRFToken': csrftoken,
+                                     // Include any additional headers if needed
+                                 },
+                             })
+                             .then(response => {
+                                 if (!response.ok) {
+                                     throw new Error(`HTTP error! Status: ${response.status}`);
+                                 }
+                                 return response.json();
+                             })
+                             .then(data => {
+                                 // Handle the response data as needed (e.g., update UI, show messages)
+                                 console.log(data);
+                                 hideLoader();
+                     
+                                 // Display SweetAlert notification on success
+                                 if (data.message) {
+                                     showSweetAlert('success', data.message);
+                     
+                                     // Update the cart item count in the UI based on server response
+                                     fetchCartItemCounts(productId);
+                                 }
+                             })
+                             .catch(error => {
+                                 // Handle errors if any
+                                 console.error('Error:', error);
+                                 hideLoader();
+                     
+                                 // Display SweetAlert notification on error
+                                 showSweetAlert('error', 'Network Error');
+                             });
+                         }
+                     
+                         function showSweetAlert(icon, message) {
+                             Swal.fire({
+                                 html: '<p style="color: white;">' + message + '</p>',
+                                 icon: icon,
+                                 showCloseButton: false,
+                                 showConfirmButton: false,
+                                 confirmButtonText: 'OK',
+                                 background: 'transparent',
+                                 allowOutsideClick: false,
+                                 customClass: {
+                                     confirmButton: 'btn btn-dark bg-dark border-dark',
+                                 },
+                                 timer: 700, 
+                                 willClose: () => {
+                                     console.log('Alert closed');
+                                 },
+                             });
+                         }
+                     
+                         function getCookie(name) {
+                             const value = `; ${document.cookie}`;
+                             const parts = value.split(`; ${name}=`);
+                             if (parts.length === 2) return parts.pop().split(';').shift();
+                         }
+                     });
+
+                 </script>
+
+
+
+
+         </div>
+     </div>
+     <!--**********************************
+         Content body end
+     ***********************************-->
+
+

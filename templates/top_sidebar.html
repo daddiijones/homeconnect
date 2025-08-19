@@ -1,0 +1,35 @@
+<!-- Inner Header -->
+<section class="bg-dark py-5 user-header">
+    <div class="container">
+       <div class="row align-items-center mt-2 mb-5 pb-4">
+          <div class="col">
+             <!-- Heading -->
+             <h1 class="text-white mb-2">
+                My Properties
+             </h1>
+             <!-- Text -->
+             <h6 class="font-weight-normal text-white-50 mb-0">
+                Settings for <a class="text-reset" href="mailto:support@homeconnectng.com">support@homeconnectng.com</a>
+             </h6>
+          </div>
+          {% if all_property_images_page == True %}
+          <div class="col-auto">
+            <!-- Button -->
+            <a  href="{% url 'add_property_image' %}" class="btn btn-sm btn-primary">
+            Add Image
+            </a>
+         </div>
+         {% else %}
+          <div class="col-auto">
+             <!-- Button -->
+             <a  href="{% url 'logout' %}" class="btn btn-sm btn-primary">
+             Log Out
+             </a>
+          </div>
+          {% endif %}
+       </div>
+       <!-- / .row -->
+    </div>
+    <!-- / .container -->
+ </section>
+ <!-- End Inner Header -->

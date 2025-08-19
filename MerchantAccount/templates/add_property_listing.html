@@ -1,0 +1,466 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'top_sidebar.html' %}
+
+      <!-- Add Property -->
+      <section class="section-padding pt-0 user-pages-main">
+        <div class="container">
+           <div class="row">
+              <div class="col-lg-3 col-md-3">
+                 <!-- Collapse -->
+                 <div class="card padding-card tab-view user-pages-sidebar">
+                    <div class="card-body">
+                       <!-- Heading -->
+                       <h6 class="text-uppercase mt-0 mb-3">
+                          Account
+                       </h6>
+                       <ul class="nav">
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'user_profile' %}">User Profile</a>
+                          </li>
+                          <li class="nav-item">
+                            <a class="nav-link " href="{% url 'property_images' %}">Property Gallery</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'merchant_properties' %}">My Properties</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'favorite_properties' %}">Favorite Properties</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link active text-success" href="{% url 'add_property_listing' %}">Add Property</a>
+                          </li>
+                       </ul>
+                    </div>
+                 </div>
+              </div>
+              <div class="col-lg-9 col-md-9">
+                <form method="post" enctype="multipart/form-data" id="property-listing-form">
+                    {% csrf_token %}                    
+                    <div class="card padding-card">
+                       <div class="card-body">
+                          <h5 class="card-title mb-4">Property Description</h5>
+                          <div class="form-group">
+                             <label>Property Title <span class="text-danger">*</span></label>
+                             <input type="text" class="form-control"  name="title" maxlength="255" id="id_title" value="{{ listing_form.instance.title | default:'' }}" placeholder="Enter Full Name" required>
+                          </div>
+                          <div class="form-group">
+                             <label>Property Description <span class="text-danger">*</span></label>
+                             <textarea class="form-control" rows="4" name="description" id="id_description"  required> {{ listing_form.instance.description | default:'' }}
+                           </textarea>
+                          </div>
+                          <div class="row">
+                            <div class="form-group col-md-4">
+                                <label>Property category <span class="text-danger">*</span></label>
+                                {{ listing_form.property_category}}
+                                {% if listing_form.property_category.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ listing_form.property_category.errors|join:", " }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <label>Status <span class="text-danger">*</span></label>
+                                {{ listing_form.status}}
+                                {% if listing_form.status.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ listing_form.status.errors|join:", " }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+
+                            <div class="form-group col-md-4">
+                                <label>Featured Listing <span class="text-danger">*</span></label>
+                                {{ listing_form.featured }}
+                                {% if listing_form.featured.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ listing_form.featured.errors|join:", " }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+
+                          </div>
+                          <div class="row">
+                             <div class="form-group col-md-4">
+                                <label>Bedrooms <span class="text-danger">*</span></label>
+                                <input type="number" name="num_bedrooms" value="{{ listing_form.instance.num_bedrooms | default:'0' }}" id="id_num_bedrooms" class="form-control" placeholder="Enter Bedrooms">
+                             </div>
+                             <div class="form-group col-md-4">
+                                <label>Bathrooms <span class="text-danger">*</span></label>
+                                <input type="number" name="num_bathrooms" value="{{ listing_form.instance.num_bathrooms | default:'0' }}" id="id_num_bathrooms" class="form-control" placeholder="Enter Bathrooms">
+                             </div>
+                             <div class="form-group col-md-4">
+                                <label>Floors <span class="text-danger">*</span></label>
+                                <input type="number" name="num_floors" value="{{ listing_form.instance.num_floors | default:'0' }}" id="id_num_floors" class="form-control" placeholder="Enter Floors">
+                             </div>
+                          </div>
+                          <div class="row">
+                             <div class="form-group col-md-4">
+                                <label>Garages <span class="text-danger">*</span></label>
+                                <input type="number" name="num_garages" value="{{ listing_form.instance.num_garages | default:'0' }}" id="id_num_garages" class="form-control" placeholder="Enter Garages">
+                             </div>
+                             <div class="form-group col-md-4">
+                                <label>Area <span class="text-danger">*</span></label>
+                                <input type="number" name="area_sq_ft" value="{{ listing_form.instance.area_sq_ft | default:'0' }}" id="id_area_sq_ft" class="form-control" placeholder="sq ft">
+                             </div>
+                             <div class="form-group col-md-4">
+                                <label>Size <span class="text-danger">*</span></label>
+                                <input type="text" name="size" value="{{ listing_form.instance.size | default:'0' }}" id="size" class="form-control" placeholder="size">
+                             </div>
+                          </div>
+                          <div class="row">
+                           <div class="form-group col-md-4">
+                              <label for="new_building">New Building <span class="text-danger">*</span></label>
+                              <select class="form-control custom-select" name="new_building" id="new_building">
+                                  <option value="" {% if not listing_form.instance.new_building %}selected{% endif %}>---------</option>
+                                  <option value="Yes" {% if listing_form.instance.new_building == 'Yes' %}selected{% endif %}>Yes</option>
+                                  <option value="No" {% if listing_form.instance.new_building == 'No' %}selected{% endif %}>No</option>
+                                  <option value="Not Applicable" {% if listing_form.instance.new_building == 'Not Applicable' %}selected{% endif %}>Not Applicable</option>
+                              </select>
+                          </div>
+                          
+                          <div class="form-group col-md-4">
+                           <label for="require_renovation">Require Renovation <span class="text-danger">*</span></label>
+                           <select class="form-control custom-select" name="require_renovation" id="require_renovation">
+                               <option value="" {% if not listing_form.instance.require_renovation %}selected{% endif %}>---------</option>
+                               <option value="Yes" {% if listing_form.instance.require_renovation == 'Yes' %}selected{% endif %}>Yes</option>
+                               <option value="No" {% if listing_form.instance.require_renovation == 'No' %}selected{% endif %}>No</option>
+                               <option value="Not Applicable" {% if listing_form.instance.require_renovation == 'Not Applicable' %}selected{% endif %}>Not Applicable</option>
+                           </select>
+                       </div>
+                       
+                             <div class="form-group col-md-4">
+                                <label>Rent or Sale Price <span class="text-danger">*</span></label>
+                                <input type="number" name="price_per_month" value="{{ listing_form.instance.price_per_month | default:'0.00' }}" step="0.01" id="id_price_per_month" class="form-control" placeholder="Enter Price">
+                             </div>
+                          </div>
+                          <div class="row">
+                            <div class="form-group col-md-6">
+                                <label>Property ID <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" value="{{ listing_form.instance.property_id | default:'' }} {{ property_id}}'" id="property_id" placeholder="Enter Property ID" readonly>
+                            </div>
+                             <div class="form-group col-md-6">
+                                <label>Video URL</label>
+                                <input type="url" class="form-control" name="video_url"  id="video_url" value="{{ listing_form.instance.video_url | default:'' }}" placeholder="Enter Video URL (e.g., YouTube, Vimeo)">
+                            </div>
+                          </div>
+                       </div>
+                    </div>
+                    <div class="card property-features-add padding-card">
+                       <div class="card-body">
+                          <h5 class="card-title mb-4">Property Features</h5>
+                          <div class="row">
+                             <div class="col-md-4">
+                              <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="in_room_tea_coffee" id="id_in_room_tea_coffee" {% if listing_form.instance.in_room_tea_coffee %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_in_room_tea_coffee">In room tea coffee</label>
+                             </div>
+                             <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="writing_desk" id="id_writing_desk" {% if listing_form.instance.writing_desk %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_writing_desk">Writing desk</label>
+                             </div>
+                             <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="personal_safe" id="id_personal_safe" {% if listing_form.instance.personal_safe %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_personal_safe">Personal safe</label>
+                             </div>
+                             <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="minibar" id="id_minibar" {% if listing_form.instance.minibar %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_minibar">Minibar</label>
+                             </div>
+                             
+                             </div>
+                             <div class="col-md-4">
+                              <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="refrigerator" id="id_refrigerator" {% if listing_form.instance.refrigerator %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_refrigerator">Refrigerator</label>
+                             </div>
+                             <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="electronic_key_card_access" id="id_electronic_key_card_access" {% if listing_form.instance.electronic_key_card_access %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_electronic_key_card_access">Electronic key card access</label>
+                             </div>
+                             <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="electricity" id="id_electricity" {% if listing_form.instance.electricity %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_electricity">Electricity</label>
+                             </div>
+                             <div class="custom-control custom-checkbox">
+                                 <input type="checkbox" class="custom-control-input" name="water" id="id_water" {% if listing_form.instance.water %}checked{% endif %}>
+                                 <label class="custom-control-label" for="id_water">Water</label>
+                             </div>
+                             
+                             </div>
+
+
+
+                             <div class="col-md-4">
+                              <div class="custom-control custom-checkbox">
+                                  <input type="checkbox" class="custom-control-input" name="center_cooling" id="id_center_cooling" {% if listing_form.instance.center_cooling %}checked{% endif %}>
+                                  <label class="custom-control-label" for="id_center_cooling">Center Cooling</label>
+                              </div>
+                              <div class="custom-control custom-checkbox">
+                                  <input type="checkbox" class="custom-control-input" name="fire_alarm" id="id_fire_alarm" {% if listing_form.instance.fire_alarm %}checked{% endif %}>
+                                  <label class="custom-control-label" for="id_fire_alarm">Fire Alarm</label>
+                              </div>
+                              <div class="custom-control custom-checkbox">
+                                  <input type="checkbox" class="custom-control-input" name="heating" id="id_heating" {% if listing_form.instance.heating %}checked{% endif %}>
+                                  <label class="custom-control-label" for="id_heating">Heating</label>
+                              </div>
+                              <div class="custom-control custom-checkbox">
+                                  <input type="checkbox" class="custom-control-input" name="gym" id="id_gym" {% if listing_form.instance.gym %}checked{% endif %}>
+                                  <label class="custom-control-label" for="id_gym">Gym</label>
+                              </div>
+                          </div>
+                          
+
+
+
+                          <div class="col-md-4">
+                           <div class="custom-control custom-checkbox">
+                               <input type="checkbox" class="custom-control-input" name="balcony" id="id_balcony" {% if listing_form.instance.balcony %}checked{% endif %}>
+                               <label class="custom-control-label" for="id_balcony">Balcony</label>
+                           </div>
+                           <div class="custom-control custom-checkbox">
+                               <input type="checkbox" class="custom-control-input" name="modern_kitchen" id="id_modern_kitchen" {% if listing_form.instance.modern_kitchen %}checked{% endif %}>
+                               <label class="custom-control-label" for="id_modern_kitchen">Modern kitchen</label>
+                           </div>
+                           <div class="custom-control custom-checkbox">
+                               <input type="checkbox" class="custom-control-input" name="pool" id="id_pool" {% if listing_form.instance.pool %}checked{% endif %}>
+                               <label class="custom-control-label" for="id_pool">Pool</label>
+                           </div>
+                           <div class="custom-control custom-checkbox">
+                               <input type="checkbox" class="custom-control-input" name="elevator" id="id_elevator" {% if listing_form.instance.elevator %}checked{% endif %}>
+                               <label class="custom-control-label" for="id_elevator">Elevator</label>
+                           </div>
+                       </div>
+                       
+
+
+
+
+                       <div class="col-md-4">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" name="dryer" id="id_dryer" {% if listing_form.instance.dryer %}checked{% endif %}>
+                            <label class="custom-control-label" for="id_dryer">Dryer</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" name="sauna" id="id_sauna" {% if listing_form.instance.sauna %}checked{% endif %}>
+                            <label class="custom-control-label" for="id_sauna">Sauna</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" name="dish_washer" id="id_dish_washer" {% if listing_form.instance.dish_washer %}checked{% endif %}>
+                            <label class="custom-control-label" for="id_dish_washer">Dish Washer</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" name="pet_friendly" id="id_pet_friendly" {% if listing_form.instance.pet_friendly %}checked{% endif %}>
+                            <label class="custom-control-label" for="id_pet_friendly">Pet Friendly</label>
+                        </div>
+                    </div>
+                    
+
+
+                     <div class="col-md-4">
+                        <div class="custom-control custom-checkbox">
+                           <input type="checkbox" class="custom-control-input" name="tarred_road" id="id_tarred_road" {% if listing_form.instance.tarred_road %}checked{% endif %}>
+                           <label class="custom-control-label" for="id_tarred_road">Tarred Road</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                           <input type="checkbox" class="custom-control-input" name="unpaved_road" id="id_unpaved_road" {% if listing_form.instance.unpaved_road %}checked{% endif %}>
+                           <label class="custom-control-label" for="id_unpaved_road">Unpaved Road</label>
+                        </div>
+                  </div>
+                 
+
+
+                          </div>
+                       </div>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    {% if formset.management_form %}
+                    <div class="card padding-card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Property Gallery</h5>
+                            <div class="row" id="image-fields">
+                                <!-- File input fields will be dynamically added here -->
+                                {{ formset.management_form }}
+                                {% for form in formset %}
+                                    <div class="col-md-4 mb-2">
+                                        <div class="custom-file">
+                                            <input type="file" name="propertylistimages_set-0-image" class="custom-file-input" onchange="updateFileName(this)"><label class="custom-file-label image-name">Choose file...</label>
+
+                                        </div>
+                                        
+                                    </div>
+
+                                {% endfor %}
+                            </div>
+                            <button type="button" class="btn btn-primary d-block float-right mt-4" id="add-image-field">Add More Images Inputs</button>
+                        </div>
+                    </div>
+                    
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const imageFields = document.getElementById('image-fields');
+                            const addImageFieldBtn = document.getElementById('add-image-field');
+                    
+                            // Add event listener for "Add More Images" button
+                            addImageFieldBtn.addEventListener('click', function() {
+                                const formsetPrefix = '{{ formset.prefix }}';
+                                const formCountInput = document.getElementById('id_' + formsetPrefix + '-TOTAL_FORMS');
+                                const formCount = parseInt(formCountInput.value);
+                    
+                                // Create new input file element
+                                const newInput = document.createElement('input');
+                                newInput.type = 'file';
+                                newInput.name = `${formsetPrefix}-${formCount}-image`;
+                                newInput.className = 'custom-file-input';
+                                newInput.setAttribute('onchange', 'updateFileName(this)');
+                    
+                                // Create label for new input file
+                                const newLabel = document.createElement('label');
+                                newLabel.className = 'custom-file-label image-name';
+                                newLabel.textContent = 'Choose file...';
+                    
+                                // Create div container for custom file input
+                                const newDiv = document.createElement('div');
+                                newDiv.className = 'custom-file';
+                                newDiv.appendChild(newInput);
+                                newDiv.appendChild(newLabel);
+                    
+                                // Create column container for new input file
+                                const newCol = document.createElement('div');
+                                newCol.className = 'col-md-4 mb-2';
+                                newCol.appendChild(newDiv);
+                    
+                                // Append new input file to image fields
+                                imageFields.appendChild(newCol);
+                    
+                                // Increment form count input value
+                                formCountInput.value = formCount + 1;
+                            });
+                        });
+                    
+                        // Function to update file name label
+                        function updateFileName(input) {
+                            const fileName = input.value.split('\\').pop();
+                            const label = input.nextElementSibling;
+                            label.textContent = fileName;
+                        }
+                    </script>
+                    
+                    {% endif %}
+                    
+                    <div class="card padding-card">
+                       <div class="card-body">
+                          <h5 class="card-title mb-4">Property Location</h5>
+                          <div class="row">
+                           <div class="form-group col-md-4">
+                              <label for="id_location_address">Address <span class="text-danger">*</span></label>
+                              <input type="text" class="form-control" name="location_address" id="id_location_address" placeholder="Enter Address" value="{{ listing_form.instance.location_address }}">
+                          </div>
+                          <div class="form-group col-md-4">
+                              <label for="id_location_country">Country<span class="text-danger">*</span></label>
+                              <select class="form-control custom-select" name="location_country" id="id_location_country">
+                                  <option value="Nigeria" {% if listing_form.instance.location_country == 'Nigeria' %}selected{% endif %}>Nigeria</option>
+                                  <!-- Add more options for other countries if needed -->
+                              </select>
+                          </div>
+                          
+                            
+                          <div class="form-group col-md-4">
+                           <label for="state">State <span class="text-danger">*</span></label>
+
+                           <select onchange="toggleLGA(this);" id="state" class="form-control autocomplete" parsley-trigger="change" required name="location_state">
+                               <option value="" selected>---------</option>
+                               <option value="Abia" {% if listing_form.instance.location_state == 'Abia' %}selected{% endif %}>Abia</option>
+                               <option value="Adamawa" {% if listing_form.instance.location_state == 'Adamawa' %}selected{% endif %}>Adamawa</option>
+                               <option value="AkwaIbom" {% if listing_form.instance.location_state == 'AkwaIbom' %}selected{% endif %}>AkwaIbom</option>
+                               <option value="Anambra" {% if listing_form.instance.location_state == 'Anambra' %}selected{% endif %}>Anambra</option>
+                               <option value="Bauchi" {% if listing_form.instance.location_state == 'Bauchi' %}selected{% endif %}>Bauchi</option>
+                               <option value="Bayelsa" {% if listing_form.instance.location_state == 'Bayelsa' %}selected{% endif %}>Bayelsa</option>
+                               <option value="Benue" {% if listing_form.instance.location_state == 'Benue' %}selected{% endif %}>Benue</option>
+                               <option value="Borno" {% if listing_form.instance.location_state == 'Borno' %}selected{% endif %}>Borno</option>
+                               <option value="Cross River" {% if listing_form.instance.location_state == 'Cross River' %}selected{% endif %}>Cross River</option>
+                               <option value="Delta" {% if listing_form.instance.location_state == 'Delta' %}selected{% endif %}>Delta</option>
+                               <option value="Ebonyi" {% if listing_form.instance.location_state == 'Ebonyi' %}selected{% endif %}>Ebonyi</option>
+                               <option value="Edo" {% if listing_form.instance.location_state == 'Edo' %}selected{% endif %}>Edo</option>
+                               <option value="Ekiti" {% if listing_form.instance.location_state == 'Ekiti' %}selected{% endif %}>Ekiti</option>
+                               <option value="Enugu" {% if listing_form.instance.location_state == 'Enugu' %}selected{% endif %}>Enugu</option>
+                               <option value="FCT" {% if listing_form.instance.location_state == 'FCT' %}selected{% endif %}>FCT</option>
+                               <option value="Gombe" {% if listing_form.instance.location_state == 'Gombe' %}selected{% endif %}>Gombe</option>
+                               <option value="Imo" {% if listing_form.instance.location_state == 'Imo' %}selected{% endif %}>Imo</option>
+                               <option value="Jigawa" {% if listing_form.instance.location_state == 'Jigawa' %}selected{% endif %}>Jigawa</option>
+                               <option value="Kaduna" {% if listing_form.instance.location_state == 'Kaduna' %}selected{% endif %}>Kaduna</option>
+                               <option value="Kano" {% if listing_form.instance.location_state == 'Kano' %}selected{% endif %}>Kano</option>
+                               <option value="Katsina" {% if listing_form.instance.location_state == 'Katsina' %}selected{% endif %}>Katsina</option>
+                               <option value="Kebbi" {% if listing_form.instance.location_state == 'Kebbi' %}selected{% endif %}>Kebbi</option>
+                               <option value="Kogi" {% if listing_form.instance.location_state == 'Kogi' %}selected{% endif %}>Kogi</option>
+                               <option value="Kwara" {% if listing_form.instance.location_state == 'Kwara' %}selected{% endif %}>Kwara</option>
+                               <option value="Lagos" {% if listing_form.instance.location_state == 'Lagos' %}selected{% endif %}>Lagos</option>
+                               <option value="Nasarawa" {% if listing_form.instance.location_state == 'Nasarawa' %}selected{% endif %}>Nasarawa</option>
+                               <option value="Niger" {% if listing_form.instance.location_state == 'Niger' %}selected{% endif %}>Niger</option>
+                               <option value="Ogun" {% if listing_form.instance.location_state == 'Ogun' %}selected{% endif %}>Ogun</option>
+                               <option value="Ondo" {% if listing_form.instance.location_state == 'Ondo' %}selected{% endif %}>Ondo</option>
+                               <option value="Osun" {% if listing_form.instance.location_state == 'Osun' %}selected{% endif %}>Osun</option>
+                               <option value="Oyo" {% if listing_form.instance.location_state == 'Oyo' %}selected{% endif %}>Oyo</option>
+                               <option value="Plateau" {% if listing_form.instance.location_state == 'Plateau' %}selected{% endif %}>Plateau</option>
+                               <option value="Rivers" {% if listing_form.instance.location_state == 'Rivers' %}selected{% endif %}>Rivers</option>
+                               <option value="Sokoto" {% if listing_form.instance.location_state == 'Sokoto' %}selected{% endif %}>Sokoto</option>
+                               <option value="Taraba" {% if listing_form.instance.location_state == 'Taraba' %}selected{% endif %}>Taraba</option>
+                               <option value="Yobe" {% if listing_form.instance.location_state == 'Yobe' %}selected{% endif %}>Yobe</option>
+                               <option value="Zamfara" {% if listing_form.instance.location_state == 'Zamfara' %}selected{% endif %}>Zamafara</option>
+                               </select>
+                       </div>
+                     </div>
+                       
+                          <div class="row">
+                           <div class="form-group col-md-4">
+                              <label>City <span class="text-danger">*</span></label>
+                              <select name="location_city" id="lga" class="form-control select-lga" parsley-trigger="change" required>
+                                  {% if listing_form.instance.location_city %}
+                                      <option value="{{ listing_form.instance.location_city }}" selected>{{ listing_form.instance.location_city }}</option>
+                                  {% else %}
+                                      <option value="" selected>---------</option>
+                                  {% endif %}
+                              </select>
+                          </div>
+                          
+                          
+                           <div class="form-group col-md-4">
+                              <label>Zip/Postal Code <span class="text-danger">*</span></label>
+                              <input type="text" class="form-control" name="location_zip_code" id="id_location_zip_code" placeholder="Enter Zip/Postal Code" value="{{ listing_form.instance.location_zip_code }}">
+                          </div>
+                          <div class="form-group col-md-4">
+                              <label>Neighborhood <span class="text-danger">*</span></label>
+                              <input type="text" class="form-control" name="neighborhood_address" id="id_neighborhood_address" placeholder="Enter Neighborhood" value="{{ listing_form.instance.neighborhood_address }}">
+                          </div>
+                          
+                          </div>
+                       </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">ADD PROPERTY</button>
+                 </form>
+              </div>
+           </div>
+        </div>
+     </section>
+
+
+
+{% endblock content %}

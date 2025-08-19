@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load watermark %}
+{% block content %}
+    {% include 'top_sidebar.html' %}
+    <!-- My Properties -->
+    <section class="section-padding pt-0 user-pages-main">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-3">
+                    <!-- Collapse -->
+                    <div class="card padding-card tab-view user-pages-sidebar">
+                        <div class="card-body">
+                            <!-- Heading -->
+                            <h6 class="text-uppercase mt-0 mb-3">
+                                Account
+                            </h6>
+                            <ul class="nav">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'user_profile' %}">User Profile</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link active text-success" href="{% url 'property_images' %}">Property Gallery</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'merchant_properties' %}">My Properties</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'favorite_properties' %}">Favorite Properties</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'add_property_listing' %}">Add Property</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9 col-md-9">
+                    <div class="row">
+                        <div class="container mt-5">
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h2 class="card-title">Confirm Deletion</h2>
+                                            <p class="card-text">Are you sure you want to delete the property <strong>"{{ property_listing.title }}"</strong>?</p>
+                                            <form method="post">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                                                <a href="{% url 'merchant_properties' %}" class="btn btn-secondary">Cancel</a>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End My Properties -->
+{% endblock content %}

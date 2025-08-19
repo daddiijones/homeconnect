@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'top_sidebar.html' %}
+<!-- User Profile -->
+<section class="section-padding pt-0 user-pages-main">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3">
+                <!-- Collapse -->
+                <div class="card padding-card tab-view user-pages-sidebar">
+                    <div class="card-body">
+                        <!-- Heading -->
+                        <h6 class="text-uppercase mt-0 mb-3">
+                            Account
+                        </h6>
+                        <ul class="nav">
+                            <li class="nav-item">
+                               <a class="nav-link active text-success" href="{% url 'user_profile' %}">User Profile</a>
+                            </li>
+                            <li class="nav-item">
+                             <a class="nav-link " href="{% url 'property_images' %}">Property Gallery</a>
+                          </li>
+                            <li class="nav-item">
+                               <a class="nav-link" href="{% url 'merchant_properties' %}">My Properties</a>
+                            </li>
+                            <li class="nav-item">
+                               <a class="nav-link" href="{% url 'favorite_properties' %}">Favorite Properties</a>
+                            </li>
+                            <li class="nav-item">
+                               <a class="nav-link" href="{% url 'add_property_listing' %}">Add Property</a>
+                            </li>
+                         </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-9">
+                {% if request.user.identification.id_file %}
+                <div class="alert alert-success" role="alert">
+                    Your verification information has been submitted and will be reviewed in the next 24 hours.
+                </div>
+                {% else %}
+                <form method="post" enctype="multipart/form-data">
+                    {% include 'alert_message.html' %}
+                    {% csrf_token %}
+                    <div class="card padding-card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Verify Identity</h5>
+                            <div class="form-group">
+                                <label>Identification Type <span class="text-danger">*</span></label>
+                                <select name="id_type" class="form-control" id="id_id_type" required>
+                                    {% for choice in form.id_type.field.choices %}
+                                    <option value="{{ choice.0 }}">{{ choice.1 }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Identification File <span class="text-danger">*</span></label>
+                                <input type="file" name="id_file" class="form-control" id="id_id_file" accept=".pdf,.png,.jpg,.jpeg" required>
+                                <small>Accepted formats: PDF, PNG, JPG, JPEG. Max size: 5MB</small>
+
+                                <script>
+                                    // JavaScript for file validation
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">SUBMIT</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+     <!-- End User Profile -->
+
+     {% endblock content %}

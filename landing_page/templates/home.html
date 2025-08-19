@@ -1,0 +1,297 @@
+{% extends 'base.html' %} {% load static %} {% load humanize %} {% load
+   mathfilters %}
+   {% load watermark %}
+   {% block content %}
+   
+<section class="site-slider">
+    <div id="siteslider" class="carousel slide" data-ride="carousel">
+       <ol class="carousel-indicators">
+          <li data-target="#siteslider" data-slide-to="0" class="active"></li>
+          <li data-target="#siteslider" data-slide-to="1"></li>
+       </ol>
+       <div class="carousel-inner" role="listbox">
+          <div class="carousel-item active" style="background-image: url('{% static 'img/slider/1.jpg' %}')">
+            <video autoplay muted loop id="myVideo" class="overlay" >
+                <source  src="{% static 'video/backgroundv.MP4' %}" type="video/mp4" />
+              </video>
+          </div>
+          <div class="carousel-item" style="background-image: url('{% static 'img/slider/2.jpg' %}')">
+             <div class="overlay"></div>
+          </div>
+
+
+       </div>
+       <a class="carousel-control-prev" href="#siteslider" role="button" data-slide="prev">
+       <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+       <span class="sr-only">Previous</span>
+       </a>
+       <a class="carousel-control-next" href="#siteslider" role="button" data-slide="next">
+       <span class="carousel-control-next-icon" aria-hidden="true"></span>
+       <span class="sr-only">Next</span>
+       </a>
+    </div>
+    <div class="slider-form">
+       <div class="container">
+          <div class="text-center mb-5">
+             <h6 class="subtitle mb-1 mt-0 text-shadow text-light"><span class="font-weight-bold">500,000+</span> Properties and with the
+               most complete source of homes for sale & real estate
+             </h6>
+             <h1 class="display-4 mt-0 font-weight-bold text-danger">Home Connect Global Resource.
+             </h1>
+          </div>
+          <form method="GET" action="{% url 'property-list' %}">
+            <div class="row no-gutters">
+                <div class="col-md-4">
+                   <div class="input-group">
+                      <div class="input-group-addon"><i class="mdi mdi-map-marker-multiple"></i></div>
+                      <input class="form-control" placeholder="Enter Location, eg. Lagos, AkwaIbom" type="text"                       required
+                      list="country-list"
+                      autocomplete="location_state"
+                      name="location_state">
+                    <datalist id="country-list">
+                     <select
+                       class="custom-select"
+                       id="location_state"
+                     >
+                       <option value="Abia">Abia</option>
+                       <option value="Adamawa">Adamawa</option>
+                       <option value="AkwaIbom">AkwaIbom</option>
+                       <option value="Anambra">Anambra</option>
+                       <option value="Bauchi">Bauchi</option>
+                       <option value="Bayelsa">Bayelsa</option>
+                       <option value="Benue">Benue</option>
+                       <option value="Borno">Borno</option>
+                       <option value="Cross River">Cross River</option>
+                       <option value="Delta">Delta</option>
+                       <option value="Ebonyi">Ebonyi</option>
+                       <option value="Edo">Edo</option>
+                       <option value="Ekiti">Ekiti</option>
+                       <option value="Enugu">Enugu</option>
+                       <option value="FCT">FCT</option>
+                       <option value="Gombe">Gombe</option>
+                       <option value="Imo">Imo</option>
+                       <option value="Jigawa">Jigawa</option>
+                       <option value="Kaduna">Kaduna</option>
+                       <option value="Kano">Kano</option>
+                       <option value="Katsina">Katsina</option>
+                       <option value="Kebbi">Kebbi</option>
+                       <option value="Kogi">Kogi</option>
+                       <option value="Kwara">Kwara</option>
+                       <option value="Lagos">Lagos</option>
+                       <option value="Nasarawa">Nasarawa</option>
+                       <option value="Niger">Niger</option>
+                       <option value="Ogun">Ogun</option>
+                       <option value="Ondo">Ondo</option>
+                       <option value="Osun">Osun</option>
+                       <option value="Oyo">Oyo</option>
+                       <option value="Plateau">Plateau</option>
+                       <option value="Rivers">Rivers</option>
+                       <option value="Sokoto">Sokoto</option>
+                       <option value="Taraba">Taraba</option>
+                       <option value="Yobe">Yobe</option>
+                       <option value="Zamfara">Zamafara</option>
+                     </select>
+                   </datalist>
+                   </div>
+                </div>
+                <div class="col-md-3">
+                   <div class="input-group">
+                      <div class="input-group-addon"><i class="mdi mdi-security-home"></i></div>
+                      <select class="form-control select2 no-radius" name="property_category">
+                        <option disabled selected>Property Types</option>
+                        <option value="House/Villa">House/Villa</option>
+                         <option value="Flat">Flat</option>
+                         <option value="Plot/Land">Plot/Land</option>
+                         <option value="Office Space">Office Space</option>
+                         <option value="Shop/Showroom">Shop/Showroom</option>
+                         <option value="Commercial Land">Commercial Land</option>
+                         <option value="Warehouse/ Godown">Warehouse/ Godown</option>
+                         <option value="Industrial Building">Industrial Building</option>
+                      </select>
+                   </div>
+                </div>
+
+                <div class="col-md-3">
+                  <div class="input-group">
+                     <div class="input-group-addon"><i class="mdi mdi-city"></i></div>
+                     <select class="form-control select2 no-radius" name="status">
+                       <option disabled selected>Property Status</option>
+                       <option value="For Rent">For Rent</option>
+                       <option value="For Sale">For Sale</option>
+                     </select>
+                  </div>
+               </div>
+
+                <div class="col-md-2">
+                   <button type="submit" class="btn btn-success btn-block no-radius font-weight-bold">SEARCH</button>
+                </div>
+             </div>
+          </form>
+       </div>
+    </div>
+ </section>
+ <!-- End Main Slider With Form -->
+
+ <div class="row justify-content-center pb-2 mt-2">
+   <div class="col">
+     <ul class="d-flex flex-wrap justify-content-center list-unstyled mb-0">
+       <li class="mx-xl-4 mx-2 mb-5 mb-md-0">
+         <img
+           class=""  style="width: 60%;"
+           src="https://xigna.io/static/assets/img/partners/Piggyvest.svg"
+           alt="Piggyvest logo"
+         />
+       </li>
+       <li class="mx-xl-4 mx-2 mb-5 mb-md-0">
+         <img
+           class="img-fluid image-xs"  style="width: 60%;"
+           src="https://xigna.io/static/assets/img/partners/carbon-dark.svg"
+           alt="carbon logo" 
+         />
+       </li>
+       <li class="mx-xl-4 mx-2 mb-5 mb-md-0">
+         <img
+           class="img-fluid image-xs"  style="width: 60%;"
+           src="https://xigna.io/static/assets/img/partners/Axa-mansard.svg"
+           alt="Axa-mansard logo"
+         />
+       </li>
+       <li class="mx-xl-4 mx-2 mb-md-0">
+         <img
+           class="img-fluid image-xs"  style="width: 60%;"
+           src="https://xigna.io/static/assets/img/partners/Cowrywise-dark.svg"
+           alt="Cowrywise logo"
+         />
+       </li>
+     </ul>
+   </div>
+ </div> 
+
+
+ <!-- Properties by City -->
+ <section class="section-padding bg-white">
+    <div class="section-title text-center mb-5">
+       <h2>Property By City</h2>
+       <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+    </div>
+    <div class="container">
+
+     
+     <div class="row">
+      {% for city_data in property_listings_by_city %}
+      {% for property_with_image in city_data.property_listings_with_images %}
+         <div class="col-lg-3">
+             <div class="card bg-dark text-white card-overlay">
+                 <a href="#">
+                     <img class="card-img" src="{% if property_with_image.first_image_url %}{{ property_with_image.first_image_url | watermark:'HCNG_IMAGE_COPYRIGHT,position=c,opacity=15' }}{% else %}{% static 'img/overlay/2.png' %}{% endif %}" alt="Card image">
+                     <div class="card-img-overlay">
+                         <h3 class="card-title text-white">{{ city_data.city }}</h3>
+                         <p class="card-text text-white">{{ city_data.property_count }} Properties</p>
+                     </div>
+                 </a>
+             </div>
+         </div>
+         {% endfor %}
+         {% endfor %}
+
+     </div>
+    </div>
+ </section>
+ <!-- End Properties by City -->
+ <!-- Properties List -->
+ <section class="section-padding">
+    <div class="section-title text-center mb-5">
+       <h2>Latest Properties</h2>
+       <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+    </div>
+    <div class="container">
+       <div class="row">
+          
+         {% for item in property_listings_with_images %}
+         <div class="col-lg-4 col-md-4">
+             <div class="card card-list">
+                 <a href="{% url 'property_listing_detail' item.property_listing.slug %}">
+                   {% if item.property_listing.status == 'For Rent' %}
+                        <span class="badge badge-secondary">{{ item.property_listing.status }}</span>
+                  {% elif item.property_listing.status == 'For Sale' %}
+                        <span class="badge badge-success">{{ item.property_listing.status }}</span>
+                  {% else %}
+                        <span class="badge badge-primary">{{ item.property_listing.status }}</span>
+                  {% endif %} 
+              <img class="card-img-top" src="{{ item.first_image_url | watermark:'HCNG_IMAGE_COPYRIGHT,position=c,opacity=35'  }}" alt="Card image cap">
+                     <div class="card-body">
+                         <h5 class="card-title">{{ item.property_listing.title }}</h5>
+                         <h6 class="card-subtitle mb-2 text-muted"><i class="mdi mdi-home-map-marker"></i> {{ item.property_listing.location_address }}</h6>
+                         <!-- Add review block rate here -->
+                         <h2 class="text-success mb-0 mt-3">
+                           {% if item.property_listing.status == 'For Sale' %}
+                           ₦{{ item.property_listing.price_per_month | intcomma }}
+                       {% else %}
+                           ₦{{ item.property_listing.price_per_month | intcomma }} <small>/month</small>
+                       {% endif %}                           </h2>
+                     </div>
+                     <div class="card-footer">
+                         <span><i class="mdi mdi-sofa"></i> Beds : <strong>{{ item.property_listing.num_bedrooms }}</strong></span>
+                         <span><i class="mdi mdi-scale-bathroom"></i> Baths : <strong>{{ item.property_listing.num_bathrooms }}</strong></span>
+                         <span><i class="mdi mdi-move-resize-variant"></i> Area : <strong>{{ item.property_listing.area_sq_ft }} sq ft</strong></span>
+                     </div>
+                 </a>
+             </div>
+         </div>
+         {% endfor %}
+         
+          
+
+       </div>
+
+
+
+    </div>
+ </section>
+ <!-- End Properties List -->
+ <!-- Trusted Agents -->
+ <section class="section-padding bg-white">
+    <div class="section-title text-center mb-5">
+       <h2>Trusted Agents</h2>
+       <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+    </div>
+    <div class="container">
+       <div class="row">
+          <div class="col-lg-4 col-md-4">
+             <div class="agents-card text-center">
+                <img class="img-fluid mb-4" src="{% static 'img/user/1.jpg' %}" alt="">
+                <p class="mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+                   has been.
+                </p>
+                <h6 class="mb-0 text-success">- Stave Martin</h6>
+                <small>Buying Agent</small>
+             </div>
+          </div>
+          <div class="col-lg-4 col-md-4">
+             <div class="agents-card text-center">
+                <img class="img-fluid mb-4" src="{% static 'img/user/2.jpg' %}" alt="">
+                <p class="mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+                   has been.
+                </p>
+                <h6 class="mb-0 text-success">- Mark Smith</h6>
+                <small>Selling Agent</small>
+             </div>
+          </div>
+          <div class="col-lg-4 col-md-4">
+             <div class="agents-card text-center">
+                <img class="img-fluid mb-4" src="{% static 'img/user/3.jpg' %}" alt="">
+                <p class="mb-4">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+                   has been.
+                </p>
+                <h6 class="mb-0 text-success">- Ryan Printz</h6>
+                <small>Real Estate Broker</small>
+             </div>
+          </div>
+       </div>
+    </div>
+ </section>
+ <!-- End Trusted Agents -->
+ 
+ 
+
+ {% endblock content %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'top_sidebar.html' %}
+     <!-- User Profile -->
+     <section class="section-padding pt-0 user-pages-main">
+        <div class="container">
+           <div class="row">
+              <div class="col-lg-3 col-md-3">
+                 <!-- Collapse -->
+                 <div class="card padding-card tab-view user-pages-sidebar">
+                    <div class="card-body">
+                       <!-- Heading -->
+                       <h6 class="text-uppercase mt-0 mb-3">
+                          Account
+                       </h6>
+                       <ul class="nav">
+                          <li class="nav-item">
+                             <a class="nav-link active text-success" href="{% url 'user_profile' %}">User Profile</a>
+                          </li>
+                          <li class="nav-item">
+                           <a class="nav-link " href="{% url 'property_images' %}">Property Gallery</a>
+                        </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'merchant_properties' %}">My Properties</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'favorite_properties' %}">Favorite Properties</a>
+                          </li>
+                          <li class="nav-item">
+                             <a class="nav-link" href="{% url 'add_property_listing' %}">Add Property</a>
+                          </li>
+                       </ul>
+                    </div>
+                 </div>
+              </div>
+              <div class="col-lg-9 col-md-9">
+                 <form method="post">
+                    {% include 'alert_message.html' %}
+                    {% csrf_token %} 
+                    <div class="card padding-card">
+                       <div class="card-body">
+                          <h5 class="card-title mb-4">Personal Details</h5>
+                          <div class="form-group">
+                             <label>First Name <span class="text-danger">*</span></label>
+                             <input type="text" name="first_name" value="{{request.user.first_name}}" class="form-control" placeholder="Enter First Name" required>
+                          </div>
+                          <div class="form-group">
+                             <label>Last Name <span class="text-danger">*</span></label>
+                             <input type="text" name="last_name"  value="{{request.user.last_name}}" class="form-control" placeholder="Enter Last Name" required>
+                          </div>
+                          <div class="form-group">
+                             <label>Email Address <span class="text-danger">*</span></label>
+                             <input type="email" name="email" value="{{request.user.email}}" class="form-control" placeholder="Enter Email Address" readonly>
+                          </div>
+                          <div class="form-group">
+                             <label>Phone <span class="text-danger">*</span></label>
+                             <input type="text" name="phone" value="{{request.user.phone}}" class="form-control" placeholder="Enter Phone">
+                          </div>
+                          <div class="form-group">
+                             <label>Location <span class="text-danger">*</span></label>
+                             <input type="text" name="location" value="{{request.user.location}}" class="form-control" placeholder="Enter Locations">
+                          </div>
+                          <div class="form-group">
+                             <label>About Me <span class="text-danger">*</span></label>
+                             <textarea rows="10" name="about_me" cols="100" class="form-control">{{request.user.about_me}}</textarea>
+                          </div>
+                       </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">SAVE EDITS</button>
+                </form>
+                <form method="post" action="{% url 'change_password' %}">
+                    {% csrf_token %}
+                    <div class="card padding-card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Change Password</h5>
+                            <div class="form-group">
+                                <label>Password <span class="text-danger">*</span></label>
+                                <input type="password" name="new_password1" class="form-control" placeholder="" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password <span class="text-danger">*</span></label>
+                                <input type="password" name="new_password2" class="form-control" placeholder="" required>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">SAVE EDITS</button>
+                </form>
+              </div>
+           </div>
+        </div>
+     </section>
+     <!-- End User Profile -->
+
+     {% endblock content %}

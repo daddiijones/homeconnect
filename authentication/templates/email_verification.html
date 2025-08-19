@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification</title>
+</head>
+<body>
+    <h2>Verify Your Email Address</h2>
+    <p>Hi {{ user.first_name }},</p>
+    <p>Thank you for registering. To complete your registration, please click the link below:</p>
+    <p><a href="{{ protocol }}://{{ domain }}{% url 'verify_email' uidb64=uid token=token %}">Verify Email</a></p>
+    <p>If you did not sign up for an account, please ignore this email.</p>
+    <p>Regards,<br>Your Website Team</p>
+</body>
+</html>
+
+

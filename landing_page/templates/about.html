@@ -1,0 +1,87 @@
+{% extends 'base.html' %} {% load static %} {% load humanize %} {% load
+    mathfilters %}
+    {% load watermark %}
+    {% block content %}
+     
+     <!-- Inner Header -->
+      <section class="section-padding bg-dark inner-header">
+        <div class="container">
+           <div class="row">
+              <div class="col-md-12 text-center">
+                 <h1 class="mt-0 mb-3 text-white">About Us</h1>
+                 <div class="breadcrumbs">
+                    <p class="mb-0 text-white"><a class="text-white" href="#">Home</a>  /  <span class="text-success">About Us</span></p>
+                 </div>
+              </div>
+           </div>
+        </div>
+     </section>
+     <!-- End Inner Header -->
+<!-- About -->
+<section class="section-padding bg-white">
+    <div class="container">
+        <div class="row">
+            <div class="pl-4 col-lg-5 col-md-5 pr-4">
+                <img class="rounded img-fluid" src="{% static 'img/about.jpg' %}" alt="Card image cap">
+            </div>
+            <div class="col-lg-6 col-md-6 pl-5 pr-5">
+                <h2 class="mt-5 mb-5">Welcome to Our Company</h2>
+                <h5 class="mt-2">Our Vision</h5>
+                <p>Our vision is to become the leading provider of real estate services, recognized for our commitment to excellence and integrity. We aspire to redefine industry standards and set new benchmarks for quality and professionalism.</p>
+                <h5 class="mt-4">Our Mission</h5>
+                <p>Our mission is to empower our clients with the knowledge and resources they need to make informed decisions about their real estate investments. We are dedicated to delivering exceptional value and exceeding customer expectations at every opportunity.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- End About -->
+
+<!-- What We Provide -->
+<section class="section-padding">
+    <div class="section-title text-center mb-5">
+        <h2>What We Provide?</h2>
+        <p>We offer a comprehensive range of services to meet all your real estate needs.</p>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-4">
+                <div class="mt-4 mb-4"><i class="text-success mdi mdi-account-box-outline mdi-48px"></i></div>
+                <h5 class="mt-3 mb-3">Presenting Your Property</h5>
+                <p>We showcase your property in the best possible light, utilizing cutting-edge marketing strategies to attract potential buyers or renters.</p>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="mt-4 mb-4"><i class="text-success mdi mdi-check-circle-outline mdi-48px"></i></div>
+                <h5 class="mb-3">Renting or Selling</h5>
+                <p>Whether you're looking to rent or sell your property, we provide expert guidance and support throughout the process, ensuring a smooth and successful transaction.</p>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="mt-4 mb-4"><i class="text-success mdi mdi-account-multiple-outline mdi-48px"></i></div>
+                <h5 class="mt-3 mb-3">Property Exchange</h5>
+                <p>Our property exchange services enable seamless transactions for clients looking to buy, sell, or exchange properties, maximizing value and minimizing hassle.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-4">
+                <div class="mt-4 mb-4"><i class="text-success mdi mdi-clock mdi-48px"></i></div>
+                <h5 class="mb-3">Buying a Property</h5>
+                <p>Looking to buy a property? We provide personalized assistance and expert advice to help you find the perfect property that meets your needs and budget.</p>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="mt-4 mb-4"><i class="text-success mdi mdi-sticker-emoji mdi-48px"></i></div>
+                <h5 class="mt-3 mb-3">Renting or Selling</h5>
+                <p>Whether you're a landlord looking to rent out your property or a tenant searching for your next home, we make the process simple and stress-free.</p>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <div class="mt-4 mb-4"><i class="text-success mdi mdi-comment-alert-outline mdi-48px"></i></div>
+                <h5 class="mt-3 mb-3">Presenting Your Property</h5>
+                <p>We utilize innovative marketing techniques and industry expertise to showcase your property and attract qualified buyers or renters.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End What We Provide -->
+
+
+
+     {% endblock content %}

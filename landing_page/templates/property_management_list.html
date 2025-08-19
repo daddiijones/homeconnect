@@ -1,0 +1,91 @@
+   
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+   <!-- Inner Header -->
+    <section class="section-padding bg-dark inner-header">
+        <div class="container">
+           <div class="row">
+              <div class="col-md-12 text-center">
+                 <h1 class="mt-0 mb-3 text-white">Properties We Manage</h1>
+                 <div class="breadcrumbs">
+                    <p class="mb-0 text-white"><a class="text-white" href="#">Home</a>  /  <span class="text-success">Management List</span></p>
+                 </div>
+              </div>
+           </div>
+        </div>
+     </section>
+     <!-- End Inner Header -->
+     <!-- Agency List -->
+     <section class="section-padding">
+        <div class="container">
+           <div class="row">
+              <div class="col-lg-12 col-md-12">
+                 <div class="row">
+                    {% for management in property_managements %}
+
+                    <div class="col-lg-12 col-md-12">
+                       <div class="card card-list card-list-view">
+                          <a href="#">
+                             <div class="row no-gutters">
+                                <div class="col-lg-4 col-md-4">               
+                                   <span class="badge badge-success">{{ management.property_listing_count }} Property</span>
+                                   <img class="card-img-top" src="{{ management.card_image.url }}" alt="Card image cap">
+                                </div>
+                                <div class="col-lg-8 col-md-8">
+                                   <div class="card-body">
+                                      <h3>{{ management.title }}</h3>
+                                      <h6 class="card-subtitle mt-1 mb-4 text-muted"><i class="mdi mdi-home-map-marker"></i> {{ management.address }}</h6>
+                                      <p class="mb-0">{{ management.description }} </p>
+                                   </div>
+                                   <div class="card-footer">
+                                      <span><i class="mdi mdi-phone"></i>{{ management.phone_number }}</span>
+                                      <span><i class="mdi mdi-email"></i> {{ management.email }}</span>
+                                      <span><i class="mdi mdi-link"></i> {{ management.website }}</span>
+                                   </div>
+                                </div>
+                             </div>
+                          </a>
+                       </div>
+                    </div>
+                    {% endfor %}
+
+                 </div>
+                 <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        {% if property_listings_with_images.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ property_listings_with_images.previous_page_number }}"><i class="mdi mdi-chevron-left"></i></a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1"><i class="mdi mdi-chevron-left"></i></a>
+                            </li>
+                        {% endif %}
+                
+                        {% for num in paginator.page_range %}
+                            {% if num == page_number %}
+                                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% else %}
+                                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                
+                        {% if property_listings_with_images.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ property_listings_with_images.next_page_number }}"><i class="mdi mdi-chevron-right"></i></a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1"><i class="mdi mdi-chevron-right"></i></a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>                
+              </div>
+           </div>
+        </div>
+     </section>
+     <!-- End Agency List -->
+
+     {% endblock content %}
